@@ -1,95 +1,47 @@
 ---
-import '../styles/global.css';
-
-const {
-  title = 'Muathaf | Cloud and DevOps Engineer',
-  description = 'Cloud and DevOps Engineer with dual master\'s degrees in IT and AI. Building AWS infrastructure with Terraform, Kubernetes, Docker, and CI/CD.',
-} = Astro.props;
-
-const site = 'https://muathaf.com';
-
-const person = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Muathaf',
-  url: site,
-  jobTitle: 'Cloud and DevOps Engineer',
-  email: 'mailto:syedmuathafahmed@icloud.com',
-  sameAs: ['https://github.com/muathaf', 'https://www.linkedin.com/in/muathaf/'],
-  knowsAbout: ['AWS', 'Terraform', 'Kubernetes', 'Docker', 'CI/CD', 'Linux', 'Python', 'MLOps'],
-  alumniOf: ['University of the Cumberlands', 'Osmania University'],
-};
-
-const favicon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cpath d='M13 2h16l11 11v16l-11 11H13L2 29V13L13 2Z' fill='none' stroke='%2338bdf8' stroke-width='2.4'/%3E%3C/svg%3E";
----
+// src/layouts/BaseLayout.astro
+// Wraps every page — edit head tags, fonts, CDN scripts here
+const { title = 'Muathaf — Cloud Infrastructure Engineer', description = 'Cloud Infrastructure Engineer. Systems Administration. Dual MS in AI & IT. Open to relocate immediately.' } = Astro.props;---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>{title}</title>
-  <meta name="description" content={description} />
-  <meta name="author" content="Muathaf" />
-  <meta name="theme-color" content="#050810" />
-  <link rel="canonical" href={site} />
-  <link rel="icon" href={favicon} />
+  <meta name="description" content={description}/>
+  <meta property="og:title"       content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta name="theme-color"        content="#050810"/>
 
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content={title} />
-  <meta property="og:description" content={description} />
-  <meta property="og:url" content={site} />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={title} />
-  <meta name="twitter:description" content={description} />
+  <!-- Fonts (non-blocking) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap"
+        media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap">
+  </noscript>
 
-  <script is:inline>document.documentElement.classList.add('js');</script>
-  <script type="application/ld+json" set:html={JSON.stringify(person)}></script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap"
-  />
-  <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting.css" />
+  <!-- Splitting CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <div id="progress" aria-hidden="true"></div>
-  <div id="c-dot" aria-hidden="true"></div>
-  <div id="c-ring" aria-hidden="true"></div>
+  <!-- Custom cursor -->
+  <div id="c-dot"></div>
+  <div id="c-ring"></div>
 
   <slot />
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" is:inline></script>
+  <!-- CDN Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"          is:inline></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" is:inline></script>
-  <script src="https://unpkg.com/splitting/dist/splitting.min.js" is:inline></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" is:inline></script>
-
-  <script is:inline>
-    (() => {
-      const bar = document.getElementById('progress');
-      const nav = document.getElementById('nav');
-
-      const onScroll = () => {
-        const h = document.documentElement;
-        const p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
-        if (bar) bar.style.transform = `scaleX(${p})`;
-        if (nav) nav.classList.toggle('scrolled', window.scrollY > 40);
-      };
-      onScroll();
-      addEventListener('scroll', onScroll, { passive: true });
-
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('in');
-            io.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      document.querySelectorAll('[data-fx]').forEach((el) => io.observe(el));
-    })();
-  </script>
+  <script src="https://unpkg.com/splitting/dist/splitting.min.js"                        is:inline></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"             is:inline></script>
 </body>
 </html>
+
+<style is:global>
+  @import '../styles/global.css';
+</style>

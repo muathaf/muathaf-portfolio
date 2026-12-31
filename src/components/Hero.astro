@@ -1,138 +1,148 @@
 ---
 // src/components/Hero.astro
-const roles = ['Cloud Engineer', 'DevOps Engineer', 'MLOps Engineer'];
-const stack = ['AWS', 'Terraform', 'Kubernetes', 'Docker', 'GitHub Actions', 'Linux', 'Python'];
 ---
 
-<section id="hero" class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow" data-fx>Entry level · Cloud · DevOps · MLOps</p>
-      <h1 class="hero-name" data-fx>Muathaf</h1>
-      <p class="hero-role" data-fx>
-        Aspiring <span class="typed" data-roles={JSON.stringify(roles)}>Cloud Engineer</span>
-      </p>
-      <p class="hero-desc" data-fx>
-        Dual master's degrees in Information Technology and Artificial Intelligence. I build and
-        automate cloud infrastructure on AWS with Terraform, Kubernetes, Docker, and CI/CD, and I'm
-        looking for my first full-time role.
-      </p>
-      <div class="hero-cta" data-fx>
-        <a class="btn btn-primary" href="#projects">View projects</a>
-        <a class="btn btn-ghost" href="#contact">Get in touch</a>
-      </div>
-      <div class="hero-stack tags" data-fx>
-        {stack.map((s) => <span class="tag">{s}</span>)}
-      </div>
-    </div>
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Cloud Infrastructure Engineer</div>
+    
+    <h1 class="hero-name">MUATHAF</h1>
+    
+    <p class="hero-desc">
+      Dual master's degrees in Information Technology and Artificial Intelligence. I build and maintain cloud infrastructure that works in production. AWS, Terraform, Kubernetes, Linux, Python, CI/CD.
+    </p>
 
-    <aside class="hero-panel card" data-fx aria-label="Quick facts">
-      <ul>
-        <li><span>Education</span><strong>MS × 2 · BE</strong></li>
-        <li><span>Projects</span><strong>4 public repositories</strong></li>
-        <li><span>Focus</span><strong>AWS · Terraform · Kubernetes</strong></li>
-        <li><span>Availability</span><strong>Open to relocate</strong></li>
-      </ul>
-    </aside>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View My Projects</a>
+    </div>
   </div>
 </section>
 
-<script>
-  const el = document.querySelector<HTMLElement>('.typed');
-  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const roles: string[] = JSON.parse(el.dataset.roles || '[]');
-    let r = 0, i = 0, deleting = false;
-    const tick = () => {
-      const word = roles[r];
-      el.textContent = word.slice(0, i);
-      if (!deleting && i < word.length) { i++; setTimeout(tick, 70); }
-      else if (!deleting) { deleting = true; setTimeout(tick, 1600); }
-      else if (i > 0) { i--; setTimeout(tick, 35); }
-      else { deleting = false; r = (r + 1) % roles.length; setTimeout(tick, 300); }
-    };
-    tick();
-  }
-</script>
-
 <style>
+#hero {
+  padding: 3rem 1.5rem 2.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.hero-inner {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.hero-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: #00d9ff;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  opacity: 0.9;
+}
+
+.hero-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #f8fafc;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+.hero-desc {
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  max-width: 650px;
+}
+
+.hero-cta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #00d9ff, #0099ff);
+  color: #0a0e27;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: 'DM Sans', sans-serif;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0, 217, 255, 0.3);
+}
+
+.hero-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(0, 217, 255, 0.3);
+  border-radius: 20px;
+  color: #00d9ff;
+  background: rgba(0, 217, 255, 0.08);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
   #hero {
-    padding-top: clamp(8rem, 18vh, 11rem);
-    padding-bottom: clamp(4rem, 9vh, 7rem);
+    padding: 4rem 2rem 3rem;
   }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: clamp(2.5rem, 6vw, 6rem);
-    align-items: center;
+
+  .hero-tag {
+    font-size: 0.85rem;
+    margin-bottom: 1.2rem;
   }
+
   .hero-name {
-    font-size: clamp(3.2rem, 9vw, 7.5rem);
-    font-weight: 800;
-    line-height: 0.92;
-    letter-spacing: -0.045em;
-    margin: 1.1rem 0 1.4rem;
-    background: linear-gradient(180deg, #ffffff 30%, #7dd3fc 130%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    font-size: 3rem;
+    margin-bottom: 1.8rem;
   }
-  .hero-role {
-    font-family: var(--ff-d);
-    font-size: clamp(1.3rem, 2.6vw, 2rem);
-    font-weight: 600;
-    color: var(--text);
-    min-height: 2.4em;
-    margin-bottom: 1.5rem;
-  }
-  .typed { color: var(--blue); }
-  .typed::after {
-    content: '';
-    display: inline-block;
-    width: 3px;
-    height: 0.95em;
-    margin-left: 0.25rem;
-    vertical-align: -0.12em;
-    background: var(--blue);
-    animation: blink 1s steps(2) infinite;
-  }
-  @keyframes blink { 50% { opacity: 0; } }
+
   .hero-desc {
-    font-size: clamp(1.05rem, 1.6vw, 1.22rem);
-    line-height: 1.8;
-    max-width: 640px;
-    margin-bottom: 2.4rem;
-  }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 1rem; }
-  .hero-stack { margin-top: 2.2rem; }
-
-  .hero-panel { padding: 1.6rem 2.2rem; }
-  .hero-panel ul { list-style: none; }
-  .hero-panel li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.2rem 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .hero-panel li:last-child { border-bottom: 0; }
-  .hero-panel span {
-    font-family: var(--ff-m);
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .hero-panel strong {
-    font-family: var(--ff-d);
-    font-weight: 700;
-    font-size: 1.05rem;
-    color: var(--text);
-    text-align: right;
+    font-size: 1rem;
+    margin-bottom: 2rem;
   }
 
-  @media (max-width: 900px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    #hero { padding-top: 7rem; }
+  .btn-primary {
+    padding: 0.8rem 2rem;
+    font-size: 0.95rem;
   }
+
+  .hero-badge {
+    font-size: 0.8rem;
+    padding: 0.5rem 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  #hero {
+    padding: 6rem 3rem 4rem;
+    min-height: 60vh;
+  }
+
+  .hero-name {
+    font-size: 3.8rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+  }
+}
 </style>
