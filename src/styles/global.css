@@ -277,3 +277,29 @@ p { color: var(--mid); }
   .js [data-fx] { opacity: 1; transform: none; transition: none; }
   .dot { animation: none; }
 }
+
+/* ── CUSTOM CURSOR (restored) ── */
+#c-dot {
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 12px var(--blue);
+  pointer-events: none;
+}
+
+#c-ring {
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.6);
+  pointer-events: none;
+}
