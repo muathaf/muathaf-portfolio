@@ -1,19 +1,23 @@
 ---
-// src/components/Footer.astro
+const year = new Date().getFullYear();
 ---
-<footer>
-  <span class="ft-l">Muathaf &nbsp;·&nbsp; Cloud Infrastructure Engineer&nbsp;·&nbsp; 2026</span> 
-  <span class="ft-r">Open to Relocate Immediately</span>
+
+<footer class="site-footer">
+  <div class="wrap foot-inner">
+    <span>© {year} Muathaf · Cloud and DevOps Engineer</span>
+    <span>Built with Astro · Deployed on Vercel</span>
+  </div>
 </footer>
 
 <style>
-footer {
-  padding: 2rem 5vw; display: flex; justify-content: space-between; align-items: center;
-  border-top: 1px solid var(--rule); background: var(--bg); position: relative; z-index: 1;
-}
-.ft-l { font-family: var(--ff-m); font-size: .7rem; color: var(--muted); letter-spacing: .08em; }
-.ft-r { font-family: var(--ff-m); font-size: .7rem; color: var(--blue);  letter-spacing: .08em; }
-@media(max-width:640px) {
-  footer { flex-direction: column; gap: .4rem; text-align: center; padding: 1.4rem 5vw; }
-}
+  .site-footer { border-top: 1px solid var(--rule); padding-block: 2rem; }
+  .foot-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-family: var(--ff-m);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
 </style>

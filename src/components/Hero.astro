@@ -1,142 +1,152 @@
 ---
-// src/components/Hero.astro
-// Edit name, tagline, desc, stats here
-const name    = 'MUATHAF';
-const tagline = 'Cloud Infrastructure Engineer Open to Relocate Immediately';
-const desc    = 'Dual master\'s degrees in Information Technology and Artificial Intelligence. I bridge the gap between AI development and reliable cloud infrastructure, ensuring systems are scalable and production-ready.';
-const stats   = [
-  { n: '2', sup: '×', label: "Master's\nDegrees in the US" },
-  { n: '4', sup: '+', label: "Years in\nthe US"  },
-  { n: '3', sup: '+', label: "Years of\nTech Work" },
+const roles = ['Cloud Engineer', 'DevOps Engineer', 'MLOps Engineer'];
+const stack = ['AWS', 'Terraform', 'Kubernetes', 'Docker', 'GitHub Actions', 'Linux', 'Python'];
+const facts = [
+  { label: 'Education', value: 'Dual Masters in IT and AI · Bachelor of Engineering' },
+  { label: 'Projects', value: '4 public repositories' },
+  { label: 'Focus', value: 'AWS · Terraform · Kubernetes' },
+  { label: 'Availability', value: 'Open to relocate' },
 ];
 ---
 
-<section id="hero">
-  <div class="hero-inner">
-
-    <div class="hero-eyebrow" id="eyebrow">
-      Cloud Infrastructure Engineer
-      <span class="eyebrow-line" id="eyeline"></span>
-    </div>
-
-    <h1 class="hero-name" data-splitting aria-label={name}>{name}</h1>
-
-    <div class="hero-rule" id="hrule"></div>
-
-    <div class="hero-bottom">
-      <div>
-        <p class="hero-tagline" set:html={tagline}></p>
-        <p class="hero-desc">{desc}</p>
-        <div class="hero-btns">
-          <a href="#projects" class="btn-p">View My Work</a>
-          <a href="#contact"  class="btn-s">Get in Touch</a>
-          <a href="/cv.pdf" download class="btn-s">Download CV</a>
-        </div>
+<section id="hero" class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow" data-fx>Entry level · Cloud · DevOps · MLOps</p>
+      <h1 class="hero-name" data-fx>Muathaf</h1>
+      <p class="hero-role" data-fx>
+        Aspiring <span class="typed" data-roles={JSON.stringify(roles)}>Cloud Engineer</span>
+      </p>
+      <p class="hero-desc" data-fx>
+        Dual master's degrees in Information Technology and Artificial Intelligence. I build and
+        automate cloud infrastructure on AWS with Terraform, Kubernetes, Docker, and CI/CD, and I'm
+        looking for my first full-time role.
+      </p>
+      <div class="hero-cta" data-fx>
+        <a class="btn btn-primary" href="#projects">View projects</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
       </div>
-      <div>
-        <div class="hero-stats">
-          {stats.map(s => (
-            <div class="hs">
-              <div class="hs-glow"></div>
-              <div class="hs-n">{s.n}<em>{s.sup}</em></div>
-              <div class="hs-l" set:html={s.label.replace('\n','<br>')}></div>
-            </div>
-          ))}
-        </div>
+      <div class="tags hero-stack" data-fx>
+        {stack.map((s) => <span class="tag">{s}</span>)}
       </div>
     </div>
-  </div>
 
-  <div class="hero-scroll">
-    <div class="scroll-bar"><div class="scroll-fill"></div></div>
-    Scroll
+    <aside class="hero-panel card" data-fx aria-label="Quick facts">
+      {facts.map((f) => (
+        <div class="fact">
+          <span class="fact-label">{f.label}</span>
+          <span class="fact-value">{f.value}</span>
+        </div>
+      ))}
+    </aside>
   </div>
 </section>
 
+<script>
+  const el = document.querySelector<HTMLElement>('.typed');
+  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const roles: string[] = JSON.parse(el.dataset.roles || '[]');
+    let r = 0, i = 0, deleting = false;
+    const tick = () => {
+      const word = roles[r];
+      el.textContent = word.slice(0, i);
+      if (!deleting && i < word.length) { i++; setTimeout(tick, 70); }
+      else if (!deleting) { deleting = true; setTimeout(tick, 1600); }
+      else if (i > 0) { i--; setTimeout(tick, 35); }
+      else { deleting = false; r = (r + 1) % roles.length; setTimeout(tick, 300); }
+    };
+    tick();
+  }
+</script>
+
 <style>
-#hero {
-  min-height: 100vh; display: flex; flex-direction: column;
-  justify-content: flex-end; padding: 9rem 5vw 0;
-  position: relative; z-index: 1;
-}
-#hero::before {
-  content: ''; position: absolute; inset: 0; z-index: 0;
-  background-image:
-    linear-gradient(var(--rule2) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rule2) 1px, transparent 1px);
-  background-size: 80px 80px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
-  pointer-events: none;
-}
-.hero-inner { position: relative; z-index: 1; }
+  #hero {
+    padding-top: clamp(8rem, 18vh, 11rem);
+    padding-bottom: clamp(4rem, 9vh, 7rem);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .eyebrow {
+    font-family: var(--ff-m);
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+  .hero-name {
+    font-size: clamp(3.2rem, 9vw, 7.5rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    margin: 1.1rem 0 1.4rem;
+    background: linear-gradient(180deg, #ffffff 30%, #7dd3fc 130%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-role {
+    font-family: var(--ff-d);
+    font-size: clamp(1.3rem, 2.6vw, 2rem);
+    font-weight: 600;
+    color: var(--text);
+    min-height: 2.4em;
+    margin-bottom: 1.5rem;
+  }
+  .typed { color: var(--blue); }
+  .typed::after {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 0.95em;
+    margin-left: 0.25rem;
+    vertical-align: -0.12em;
+    background: var(--blue);
+    animation: blink 1s steps(2) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero-desc {
+    font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+    line-height: 1.8;
+    max-width: 640px;
+    margin-bottom: 2.4rem;
+  }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .hero-stack { margin-top: 2.2rem; }
 
-.hero-eyebrow {
-  font-family: var(--ff-m); font-size: .7rem; color: var(--blue);
-  letter-spacing: .26em; text-transform: uppercase;
-  display: flex; align-items: center; gap: 1rem;
-  margin-bottom: 2.2rem; opacity: 0;
-}
-.eyebrow-line {
-  display: inline-block; width: 0; height: 1px;
-  background: var(--blue); vertical-align: middle;
-  transition: width .6s var(--ease);
-}
-.hero-name {
-  font-family: var(--ff-d);
-  font-size: clamp(2.6rem, 11vw, 17rem);
-  font-weight: 800; line-height: .82;
-  letter-spacing: -.04em; color: var(--text);
-  white-space: nowrap; overflow-x: visible; overflow-y: hidden;
-  margin-bottom: 0;
-}
-.hero-name .char { display: inline-block; will-change: transform, opacity; }
+  /* Quick facts panel: stacked label over value */
+  .hero-panel {
+    padding: 1.4rem 2rem;
+  }
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .fact:first-child { padding-top: 0.4rem; }
+  .fact:last-child { border-bottom: 0; padding-bottom: 0.4rem; }
+  .fact-label {
+    font-family: var(--ff-m);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .fact-value {
+    font-family: var(--ff-b);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.5;
+  }
 
-.hero-rule {
-  width: 0; height: 1px; background: var(--rule);
-  margin: 2.5rem 0; transition: width 1s .8s var(--ease);
-}
-.hero-rule.go { width: 100%; }
-
-.hero-bottom {
-  display: grid; grid-template-columns: 1fr 500px;
-  gap: 5rem; align-items: end; padding-bottom: 5rem;
-}
-.hero-tagline { font-family: var(--ff-d); font-size: 1.45rem; font-weight: 700; color: var(--text); line-height: 1.3; margin-bottom: 1.1rem; }
-.hero-desc    { font-size: 1rem; color: var(--mid); line-height: 1.9; max-width: 480px; margin-bottom: 2.2rem; }
-.hero-btns    { display: flex; gap: .8rem; flex-wrap: wrap; }
-
-.hero-stats { display: grid; grid-template-columns: repeat(3,1fr); border: 1px solid var(--rule); background: var(--bg1); overflow: hidden; }
-.hs { padding: 1.8rem 1.4rem; border-right: 1px solid var(--rule); position: relative; overflow: hidden; }
-.hs:last-child { border-right: none; }
-.hs-glow { position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, var(--glow), transparent 65%); opacity: 0; transition: opacity .4s; }
-.hs:hover .hs-glow { opacity: 1; }
-.hs::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg,var(--blue),transparent); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
-.hs:hover::before { transform: scaleX(1); }
-.hs-n { font-family: var(--ff-d); font-size: 3rem; font-weight: 800; color: var(--text); line-height: 1; letter-spacing: -.04em; margin-bottom: .3rem; position: relative; z-index: 1; }
-.hs-n em { font-style: normal; color: var(--blue); font-size: 1.5rem; }
-.hs-l { font-family: var(--ff-m); font-size: .65rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; line-height: 1.6; position: relative; z-index: 1; }
-
-.hero-scroll {
-  position: absolute; bottom: 2.5rem; right: 5vw;
-  display: flex; flex-direction: column; align-items: center; gap: .7rem;
-  font-family: var(--ff-m); font-size: .58rem; color: var(--muted);
-  letter-spacing: .2em; text-transform: uppercase; writing-mode: vertical-rl;
-}
-.scroll-bar  { width: 1px; height: 48px; background: var(--muted); position: relative; overflow: hidden; }
-.scroll-fill { position: absolute; top: -100%; left: 0; width: 100%; height: 100%; background: var(--blue); animation: sf 1.8s ease-in-out infinite; }
-@keyframes sf { 0%{top:-100%;} 100%{top:100%;} }
-
-@media(max-width:1080px) and (min-width:641px) {
-  .hero-bottom { grid-template-columns: 1fr; gap: 3rem; }
-  .hero-stats  { max-width: 480px; }
-}
-@media(max-width:640px) {
-  #hero         { padding: 7rem 5vw 0; min-height: auto; }
-  .hero-name    { font-size: clamp(2.2rem, 11.2vw, 5.5rem); overflow-x: visible; }
-  .hero-bottom  { grid-template-columns: 1fr; gap: 2rem; padding-bottom: 4rem; }
-  .hero-scroll  { display: none; }
-}
-@media(max-width:400px) {
-  .hero-name { font-size: clamp(1.9rem, 10.5vw, 3rem); }
-}
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    #hero { padding-top: 7rem; }
+  }
 </style>

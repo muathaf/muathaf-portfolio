@@ -1,37 +1,54 @@
 ---
-// src/components/About.astro
 const degrees = [
-  { deg: 'MS · Artificial Intelligence',  school: 'University of the Cumberlands · USA', year: '2024–2026' },
-  { deg: 'MS · Information Technology',   school: 'University of the Cumberlands · USA', year: '2022–2024' },
-  { deg: 'BE · Civil Engineering',         school: 'Osmania University · India',          year: '2017–2021' },
+  { deg: 'MS · Artificial Intelligence', school: 'University of the Cumberlands · USA', year: '2024–2026' },
+  { deg: 'MS · Information Technology', school: 'University of the Cumberlands · USA', year: '2022–2024' },
+  { deg: 'BE · Civil Engineering', school: 'Osmania University · India', year: '2017–2021' },
+];
+
+const focus = [
+  { title: 'Cloud infrastructure', text: 'Provisioning AWS networks and compute with Terraform, including EC2 and an EKS cluster.' },
+  { title: 'Containers and orchestration', text: 'Packaging services with Docker and running them on Kubernetes.' },
+  { title: 'Automation and operations', text: 'CI/CD pipelines with GitHub Actions, plus Linux administration with Bash and Python.' },
 ];
 ---
 
 <section id="about" class="section">
   <div class="wrap">
-    <div class="sec-head" data-reveal>
+    <div class="sec-head" data-fx>
       <span class="sec-tag">01</span>
-      <h2 class="sec-title" data-splitting>About</h2>
+      <h2 class="sec-title">About</h2>
       <div class="sec-divider"></div>
     </div>
-    
-    <div class="about-content">
-      <p>I moved to the United States to fund my own education. Dual master's degrees in Information Technology and Artificial Intelligence, paid entirely through work and freelance roles. No financial safety net.</p>
-      
-      <blockquote>
-        <p>"I build and maintain cloud infrastructure that works in production."</p>
-      </blockquote>
-      
-      <p>I provision AWS infrastructure with Terraform. I orchestrate containers with Kubernetes. I automate deployments with CI/CD pipelines. I manage and monitor Linux servers in production environments.</p>
-      
-      <p>I learn fast and work hard. I'm honest about what I know and what I don't. I'm looking for Cloud Infrastructure, DevOps, or Systems Administration roles where I can build reliable systems and grow as an engineer. Open to relocate immediately.</p>
-    </div>
 
-    <div class="education">
-      <h3>Education</h3>
-      <div class="degrees-list">
-        {degrees.map(d => (
-          <div class="degree">
+    <div class="about-grid">
+      <div class="about-text" data-fx>
+        <p class="lead">
+          I hold dual master's degrees in Information Technology and Artificial Intelligence, and I'm
+          building hands-on skills in cloud infrastructure, containers, and automation.
+        </p>
+        <p>
+          I earned both degrees while working, which taught me to manage time and deliver under pressure.
+          In my current role I handle day-to-day IT operations, including Linux systems and scripting.
+        </p>
+        <p>
+          I'm looking for my first full-time Cloud, DevOps, or MLOps role. I'd rather show you what I've
+          built than list titles I haven't held.
+        </p>
+
+        <div class="focus-list">
+          {focus.map((f) => (
+            <div class="focus-item">
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="edu" data-fx>
+        <h3 class="edu-title">Education</h3>
+        {degrees.map((d) => (
+          <div class="card degree">
             <div class="degree-title">{d.deg}</div>
             <div class="degree-school">{d.school}</div>
             <div class="degree-year">{d.year}</div>
@@ -43,124 +60,35 @@ const degrees = [
 </section>
 
 <style>
-.section {
-  padding: 6rem 2rem;
-  border-top: 1px solid var(--rule);
-}
-
-.sec-head {
-  display: flex;
-  align-items: flex-end;
-  gap: 1.5rem;
-  margin-bottom: 3rem;
-}
-
-.sec-tag {
-  font-family: var(--ff-m);
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: var(--blue);
-  letter-spacing: 0.1em;
-}
-
-.sec-title {
-  font-family: var(--ff-d);
-  font-size: 2.8rem;
-  font-weight: 800;
-  color: var(--text);
-  margin: 0;
-}
-
-.sec-divider {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, var(--bline), transparent);
-}
-
-.about-content {
-  max-width: 720px;
-  margin-bottom: 4rem;
-}
-
-.about-content p {
-  font-size: 1rem;
-  line-height: 1.8;
-  color: var(--text);
-  margin-bottom: 1.5rem;
-}
-
-.about-content blockquote {
-  border-left: 3px solid var(--blue);
-  padding-left: 1.5rem;
-  margin: 2rem 0;
-  font-style: italic;
-  color: var(--mid);
-  font-size: 1.1rem;
-  line-height: 1.8;
-}
-
-.education {
-  margin-top: 3rem;
-}
-
-.education h3 {
-  font-family: var(--ff-d);
-  font-size: 1.4rem;
-  font-weight: 700;
-  margin-bottom: 2rem;
-  color: var(--text);
-}
-
-.degrees-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.degree {
-  padding: 1.5rem;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  background: rgba(56, 189, 248, 0.02);
-}
-
-.degree-title {
-  font-family: var(--ff-m);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--blue);
-  margin-bottom: 0.5rem;
-}
-
-.degree-school {
-  font-size: 0.95rem;
-  color: var(--mid);
-  margin-bottom: 0.3rem;
-}
-
-.degree-year {
-  font-size: 0.9rem;
-  color: var(--muted);
-  font-family: var(--ff-m);
-}
-
-@media (max-width: 768px) {
-  .section {
-    padding: 4rem 1.5rem;
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
   }
-  
-  .sec-head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
+  .lead {
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 1.6rem;
   }
-  
-  .sec-divider {
-    width: 60px;
+  .about-text p { font-size: 1.05rem; line-height: 1.85; margin-bottom: 1.3rem; }
+  .focus-list { display: grid; gap: 1rem; margin-top: 2.4rem; }
+  .focus-item {
+    padding: 1.3rem 1.5rem;
+    border-left: 2px solid var(--blue);
+    background: var(--dim);
+    border-radius: 0 10px 10px 0;
   }
-  
-  .sec-title {
-    font-size: 2rem;
+  .focus-item h3 { font-size: 1.1rem; margin-bottom: 0.35rem; }
+  .focus-item p { font-size: 0.98rem; margin: 0; }
+  .edu-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 1.5rem; }
+  .degree { padding: 1.5rem 1.75rem; margin-bottom: 1rem; }
+  .degree-title { font-family: var(--ff-m); font-size: 1.02rem; color: var(--blue); margin-bottom: 0.4rem; }
+  .degree-school { color: var(--text); margin-bottom: 0.25rem; }
+  .degree-year { font-family: var(--ff-m); font-size: 0.9rem; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; }
   }
-}
 </style>
